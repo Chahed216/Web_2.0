@@ -1,0 +1,15 @@
+{% extends "account/base.html" %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<h1>Liste des patients</h1>
+<ul>
+    {% for patient in patients %}
+    <li>
+        {{ patient.username }} ({{ patient.first_name }} {{ patient.last_name }}) -
+        <a href="{% url 'mes_rdv' patient.id %}">Mes rendez-vous</a>
+    </li>
+    {% empty %}
+    <li>Aucun patient enregistré.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

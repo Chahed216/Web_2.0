@@ -1,0 +1,21 @@
+{% extends "account/base.html" %}
+{% block title %}Médecins{% endblock %}
+{% block content %}
+<h1>Liste des médecins</h1>
+<ul>
+    {% for doctor in doctors %}
+    <li>
+        <a href="{% url 'detail_medecin' doctor.id %}">{{ doctor.username }}</a>
+        ({{ doctor.first_name }} {{ doctor.last_name }}) -
+        Spécialités :
+        {% for specialty in doctor.specialties.all %}
+            {{ specialty.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            aucune
+        {% endfor %}
+    </li>
+    {% empty %}
+    <li>Aucun médecin enregistré.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

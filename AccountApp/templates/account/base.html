@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}{% endblock %} - Cabinet médical</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'list_medecin' %}">Médecins</a> |
+        <a href="{% url 'list_patient' %}">Patients</a> |
+        <a href="{% url 'list_rdv' %}">Rendez-vous</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

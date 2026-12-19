@@ -1,0 +1,39 @@
+{% extends "account/base.html" %}
+{% block title %}{{ doctor.username }}{% endblock %}
+{% block content %}
+<h1>Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h1>
+<p>Nom d'utilisateur : {{ doctor.username }}</p>
+<p>Email : {{ doctor.email }}</p>
+<p>N° d'inscription : {{ doctor.license_number }}</p>
+<p>Téléphone : {{ doctor.phone }}</p>
+
+<h2>Spécialités</h2>
+<ul>
+    {% for specialty in doctor.specialties.all %}
+    <li>{{ specialty.name }}</li>
+    {% empty %}
+    <li>Aucune spécialité.</li>
+    {% endfor %}
+</ul>
+
+<h2>Rendez-vous et patients</h2>
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Patient</th>
+        <th>Durée</th>
+        <th>Statut</th>
+    </tr>
+    {% for rdv in appointments %}
+    <tr>
+        <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+        <td>{{ rdv.patient.username }} ({{ rdv.patient.first_name }} {{ rdv.patient.last_name }})</td>
+        <td>{{ rdv.duration_minutes }} min</td>
+        <td>{{ rdv.get_status_display }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Aucun rendez-vous.</td></tr>
+    {% endfor %}
+</table>
+<p><a href="{% url 'list_medecin' %}">« Retour à la liste des médecins</a></p>
+{% endblock %}

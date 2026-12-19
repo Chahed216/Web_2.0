@@ -1,0 +1,11 @@
+{% extends "account/base.html" %}
+{% block title %}Modifier le rendez-vous{% endblock %}
+{% block content %}
+<h1>Modifier le rendez-vous</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="update">
+</form>
+<p><a href="{% url 'mes_rdv' rdv.patient.id %}">« Retour aux rendez-vous</a></p>
+{% endblock %}

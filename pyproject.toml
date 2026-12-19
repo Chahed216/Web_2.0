@@ -1,0 +1,9 @@
+[project]
+name = "technologies-web-2-0"
+version = "0.1.0"
+description = "Gestion des rendez-vous d'un cabinet médical (Django 5.2)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django==5.2.*",
+]
